@@ -28,5 +28,8 @@ desktop_config() {
     tar -xf "$SCRIPT_DIR/configs/desktop/bibata-amber-cursor.tar.xz" -C "$CURSOR_FOLDER"
     gsettings set org.gnome.desktop.interface cursor-theme 'BibataAmber'
 
+    log "Set desktop interface font to Liberation Sans"
+    gsettings set org.gnome.desktop.interface font-name 'Liberation Sans'
+
     ok "All settings were setted"
 }

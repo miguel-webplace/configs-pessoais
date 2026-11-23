@@ -11,7 +11,8 @@ docker_config() {
     
     log "Configuring docker"
     sudo systemctl enable --now docker
-    sudo usermod -aG docker "$USER"
-    sudo -k
+    sudo groupadd docker
+    sudo gpasswd -a $USER docker
+    newgrp docker
     ok "Docker enabled to current user"
 }

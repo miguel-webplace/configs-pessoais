@@ -9,5 +9,6 @@ curl_config() {
     log "Installing curl"
     wget -P "$PCKG_FOLDER/" "$SOURCE"
     sudo apt install "$PCKG_FOLDER/balena-etcher*.deb"
+    rm "$PCKG_FOLDER/"balena-etcher*.deb
     ok "Installed balena etcher"
 }

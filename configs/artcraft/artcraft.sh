@@ -12,5 +12,6 @@ artcraft_config() {
 
     log "Installing artcraft laucher..."
     sudo apt install "$PCKG_FOLDER/"artcraft-launcher*.deb
+    rm "$PCKG_FOLDER/"artcraft-launcher*.deb
     ok "Installation completed"
 }

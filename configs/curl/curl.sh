@@ -3,8 +3,9 @@
 # installs curl
 
 curl_config() {
+    SOURCE="curl"
 
     log "Installing curl"
-    sudo apt install curl
-    ok "Installed uv"
+    sudo apt install "$SOURCE"
+    ok "Installed curl"
 }

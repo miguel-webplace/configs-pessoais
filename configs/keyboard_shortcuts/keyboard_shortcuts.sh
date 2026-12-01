@@ -1,5 +1,8 @@
 #!/bin/bash
 
+
+keyboard_shortcuts() {
+    
 KEY_PATH="/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings"
 GSETTINGS_CMD="gsettings set org.gnome.settings-daemon.plugins.media-keys.custom-keybinding:$KEY_PATH"
 
@@ -37,3 +40,4 @@ $GSETTINGS_CMD/custom5/ name "external screen vertical mode"
 $GSETTINGS_CMD/custom5/ command "gdctl set --logical-monitor --primary --monitor eDP-1 -t normal --logical-monitor --monitor HDMI-1 --left-of eDP-1 -t 90  
 "
 $GSETTINGS_CMD/custom5/ binding "Ctrl-<Slt>i"
+}

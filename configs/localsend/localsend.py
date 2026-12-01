@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+#!/usr/bin/env python3 -S uv run --script
 
 """Set the public host name (alias) of the LocalSend application.
 Usage:

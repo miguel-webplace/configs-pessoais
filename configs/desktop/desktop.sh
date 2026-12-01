@@ -3,11 +3,12 @@
 # Configures some desktop preferences
 
 desktop_config() {
+    PCKG_FOLDER="$SCRIPT_DIR/configs/desktop"
     
     log "Setting profile picture"
     
-    cp -f "$SCRIPT_DIR/configs/desktop/.face" "$HOME/.face"
-    cp -f "$SCRIPT_DIR/configs/desktop/.face" "$HOME/.face.icon"
+    cp -f "$PCKG_FOLDER/.face" "$HOME/.face"
+    cp -f "$PCKG_FOLDER/.face" "$HOME/.face.icon"
     chmod 644 "$HOME/.face.icon" "$HOME/.face"
     
     log "Disable middle-click paste"
@@ -23,9 +24,9 @@ desktop_config() {
     gsettings set org.gnome.desktop.wm.preferences button-layout ':minimize,maximize,close'
 
     log "Set cursor theme to bibata amber"
-    CURSOR_FOLDER="/usr/share/icons/BibaraAmber"
-    mkdir -p "$CURSOR_FOLDER"
-    tar -xf "$SCRIPT_DIR/configs/desktop/bibata-amber-cursor.tar.xz" -C "$CURSOR_FOLDER"
+    CURSOR_FOLDER="/usr/share/icons/BibataAmber"
+    sudo mkdir -p "$CURSOR_FOLDER"
+    sudo tar -xf "$PCKG_FOLDER/bibata-amber-cursor.tar.xz" -C "$CURSOR_FOLDER"
     gsettings set org.gnome.desktop.interface cursor-theme 'BibataAmber'
 
     log "Set desktop interface font to Liberation Sans"

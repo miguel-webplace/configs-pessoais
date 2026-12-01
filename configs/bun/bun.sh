@@ -3,8 +3,9 @@
 # installs bun
 
 bun_config() {
+    SOURCE="https://bun.sh/install"
 
     log "Installing bun"
-    curl -fsSL https://bun.sh/install | sh
+    curl -fsSL "$SOURCE" | bash
     ok "installed bun"
 }

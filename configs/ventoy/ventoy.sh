@@ -1,17 +1,20 @@
 #!/usr/bin/env bash
 #
-# copies the compressed file and the script to tools folder
+# installs ventoy and sets its handler file
 
 ventoy_config() {
+    SOURCE="https://sourceforge.net/projects/ventoy/files/v1.1.18"
+    PCKG_FOLDER="$SCRIPT_DIR/configs/ventoy"
+    TOOLS_PATH="$HOME/tools/tools"
 
-    log "Create tools folder (if not exists) and coping ventoy files"
-    TOOLS_PATH="$HOME/tools/tools/"
+    log "Installing ventoy"
     mkdir -p $TOOLS_PATH
+    wget -P "$TOOLS_PATH/ventoy/" "$SOURCE"
+    mv "$TOOLS_PATH/ventoy/"ventoy*.tar.gz "$TOOLS_PATH/ventoy/ventoy.tar.gz"
 
-    cp "$SCRIPT_DIR/configs/ventoy/ventoy-usb.sh_" "$TOOLS_PATH/ventoy-usb.sh"
-    cp "$SCRIPT_DIR/configs/ventoy/ventoy.tar.gz" "$TOOLS_PATH/ventoy.tar.gz"
+    cp "$SCRIPT_DIR/$PCKG_FOLDER/ventoy-usb.sh_" "$TOOLS_PATH/ventoy/ventoy-usb.sh"
 
-    cd "$TOOLS_PATH/.."
-    ln -s "tools/ventoy/ventoy-usb.sh" "./ventoy-usb.sh"
-    cd "$SCRIPT_DIR"
+    cd "$HOME"
+    ln -s "$TOOLS_PATH/ventoy/ventoy-usb.sh" "$TOOLS_PATH/../ventoy-usb.sh"
+    ok "Installed ventoy"
 }

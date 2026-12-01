@@ -5,22 +5,28 @@
 # add the key to the ssh agent
 
 github_ssh_config() {    
+    PCKG_FOLDER="$SCRIPT_DIR/configs/github_ssh"
+    GITHUB_KEY_PATH="$HOME/.dotfiles/github_key"
+    SSH_KEY_PATH="$HOME/.ssh/id_ed25519"
+    SSH_EMAIL="minuz.code@gmail.com"
+    
     log "Configuring github ssh key"
 
-    SSH_EMAIL="minuz.code@gmail.com"
+    if [[ -e $SSH_KEY_PATH ]]; then
+        return
+    fi
+    
     read -rp "Digite sua frase-senha:" SSH_PASSPHRASE
-    GITHUB_KEY="github_key"
-    SSH_FILEPATH="$HOME/.dotfiles/$GITHUB_KEY"
     
     ssh-keygen -t ed25519 -C "$SSH_EMAIL" \
-    -N "$SSH_PASSPHRASE" -f "$SSH_FILEPATH"
+    -N "$SSH_PASSPHRASE" -f "$GITHUB_KEY_PATH"
 
     cd "$HOME/.ssh"
-    ln -s "../.dotfiles/$GITHUB_KEY" "$GITHUB_KEY"
+    ln -s "$GITHUB_KEY_PATH" "$SSH_KEY_PATH"
     cd "$SCRIPT_DIR"
 
     eval "$(ssh-agent -s)"
-    ssh-add -K "$HOME/.ssh/$GITHUB_KEY"
+    ssh-add -K "$SSH_KEY_PATH"
 
     ok "ssh key configured"
 }

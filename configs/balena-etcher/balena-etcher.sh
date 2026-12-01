@@ -3,11 +3,11 @@
 # installs balena etcher
 
 curl_config() {
+    PCKG_FOLDER="$SCRIPT_DIR/configs/balena_etcher"
+    SOURCE="https://github.com/balena-io/etcher/releases/download/v2.1.9/balena-etcher_2.1.9_amd64.deb"
 
     log "Installing curl"
-    BALENA_ETCHER_DOWNLOAD="https://github.com/balena-io/etcher/releases/download/v2.1.9/balena-etcher_2.1.9_amd64.deb"
-    wget -P "$SCRIPT_DIR/configs/balena-etcher" "$BALENA_ETCHER_DOWNLOAD"
-    sudo apt install \
-    "$SCRIPT_DIR/configs/balena-etcher/balena-etcher_2.1.9_amd64.deb etcher"
+    wget -P "$PCKG_FOLDER/" "$SOURCE"
+    sudo apt install "$PCKG_FOLDER/balena-etcher*.deb"
     ok "Installed balena etcher"
 }

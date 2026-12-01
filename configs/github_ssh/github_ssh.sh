@@ -26,7 +26,7 @@ github_ssh_config() {
     cd "$SCRIPT_DIR"
 
     eval "$(ssh-agent -s)"
-    ssh-add -K "$SSH_KEY_PATH"
+    ssh-add "$SSH_KEY_PATH"
 
     ok "ssh key configured"
 }

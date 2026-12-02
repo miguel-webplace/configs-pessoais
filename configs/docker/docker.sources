@@ -1,0 +1,6 @@
+Types: deb
+URI: https://download.docker.com/linux/debian
+Sites: trixie
+Components: stable
+Architectures: amd64
+Signed-By: /etc/apt/keyrings/docker.asc

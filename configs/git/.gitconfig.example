@@ -1,0 +1,6 @@
+[user]
+    email = my.email@dot.com
+    name = William Cosgrove
+
+[init]
+    defaultBranch = main

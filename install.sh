@@ -25,10 +25,7 @@ while IFS= read -r line; do
   PACKAGES+=("$line")
 done < "$SCRIPT_DIR/packages.txt"
 
-packnum=1
 for pack in ${PACKAGES[@]}; do
-    packorder=$(printf "%02d" $packnum)
-    source "$SCRIPT_DIR/configs/$packorder.$pack/$pack.sh"
+    source "$SCRIPT_DIR/configs/$pack/$pack.sh"
     ${pack}_config
-    packnum=$((packnum+1))
 done

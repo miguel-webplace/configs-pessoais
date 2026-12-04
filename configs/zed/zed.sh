@@ -19,6 +19,7 @@ zed_config() {
     if [[ -d "$HOME/.config/zed" ]]; then
         ok "zed config already exists, skipping"
         return
+    fi
     ln -s "$HOME/.dotfiles/zed" "$HOME/.config/zed"
     ok "Zed configs folder added"
 }

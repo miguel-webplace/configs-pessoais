@@ -8,10 +8,10 @@ call_order() {
 
 docker_source_write() {
 
-    DOCKER_SOURCE="$HOME/../etc/apt/sources.list.d/docker.sources"
-    cp "$PCKG_FOLDER/docker.sources" "$DOCKER_SOURCE"
-    sed -i "s/docker-site/$(. /etc/os-release && echo "$VERSION_CODENAME")/" "$DOCKER_SOURCE"
-    sed -i "s/docker-arch/$(dpkg --print-architecture)/" "$DOCKER_SOURCE"
+    DOCKER_SOURCE="$HOME/../../etc/apt/sources.list.d/docker.sources"
+    sed -i "s/docker-site/$(. /etc/os-release && echo "$VERSION_CODENAME")/" "$PCKG_FOLDER/docker.sources"
+    sed -i "s/docker-arch/$(dpkg --print-architecture)/" "$PCKG_FOLDER/docker.sources"
+    sudo cp "$PCKG_FOLDER/docker.sources" "$DOCKER_SOURCE"
 }
 docker_config() {
     PCKG_FOLDER="$(get_pckg_folder docker)"

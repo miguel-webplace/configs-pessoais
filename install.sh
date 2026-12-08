@@ -5,25 +5,13 @@
 #
 # See all of them in 'packages.txt'
 
-# Make sure to run as non-root user
-# if [[ $EUID -eq 0 ]]; then
-#     echo "Run this script as your normal user (it uses sudo when needed)." >&2
-#     exit 1
-# fi
-# ---------------- >
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-
-set -euo pipefail
-
 . "$SCRIPT_DIR/helpers.cfg"
 
-update_pckgs_list
+HAVE_SKIP=${1:-none}; shift; SKIPPED=${@:-none}
 
-PACKAGES=()
-while IFS= read -r line; do
-  PACKAGES+=("$line")
-done < "$SCRIPT_DIR/packages.txt"
+PACKAGES=$(update_pckgs_list "$HAVE_SKIP" "$SKIPPED")
 
 for pack in ${PACKAGES[@]}; do
     source "$SCRIPT_DIR/configs/$pack/$pack.sh"
